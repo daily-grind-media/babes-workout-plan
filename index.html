@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0B0B0D" />
+<title>Everybody Fitness — Megan · 8 Week Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   THE BULL PEN — Private Coaching Portal
+   No logo, mark, watermark or graphic. The brand is established
+   entirely through typography, spacing and restraint.
+   ============================================================ */
+
+:root{
+  --bg:#0B0B0D;
+  --card:#141417;
+  --card-2:#181A1D;
+  --line:rgba(255,255,255,0.08);
+  --line-2:rgba(255,255,255,0.14);
+  --text:#F5F2ED;
+  --muted:#8F9399;
+  --muted-2:#61656b;
+  --red:#C1272D;
+  --gold:#D4AF37;
+  --maxw:720px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+html{background:var(--bg);-webkit-text-size-adjust:100%;}
+body{
+  font-family:'Inter','Helvetica Neue',Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+
+/* type helpers */
+.display{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:.015em;line-height:.95;}
+.over{font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.26em;font-size:.66rem;color:var(--muted);}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px;}
+
+/* ---------- top progress hairline ---------- */
+.topline{position:fixed;top:0;left:0;right:0;height:2px;background:transparent;z-index:90;}
+.topline > i{display:block;height:100%;width:0%;background:var(--red);transition:width .6s var(--ease);}
+
+/* ---------- sticky slim header ---------- */
+.sticky{position:fixed;top:0;left:0;right:0;z-index:80;transform:translateY(-102%);transition:transform .3s var(--ease);
+  background:var(--bg);border-bottom:1px solid var(--line);}
+.sticky.show{transform:translateY(0);}
+.sticky-in{max-width:var(--maxw);margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:14px;}
+.sticky .wm{font-family:'Bebas Neue',sans-serif;letter-spacing:.16em;font-size:1.05rem;color:var(--text);}
+.sticky .sp{flex:1;}
+.sticky .pc{font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-weight:600;font-size:.78rem;color:var(--muted);letter-spacing:.02em;}
+.sticky .pc b{color:var(--text);}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:52px 0 44px;}
+.hero-eyebrow{font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.36em;font-size:.62rem;color:var(--muted);}
+.hero h1{margin:16px 0 0;font-family:'Bebas Neue',sans-serif;font-weight:400;
+  font-size:clamp(3.4rem,13vw,5rem);line-height:.88;letter-spacing:.02em;color:var(--text);}
+.hero-sub{margin-top:12px;font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.24em;font-size:.82rem;color:var(--muted);}
+.hero-note{margin-top:16px;font-size:1.05rem;font-weight:500;color:var(--text);letter-spacing:.005em;max-width:32ch;}
+.hero-accent{display:block;width:40px;height:3px;background:var(--red);border-radius:2px;margin:26px 0 0;}
+.hero-grid{margin-top:30px;display:flex;gap:40px;flex-wrap:wrap;}
+.hg .k{font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.2em;font-size:.56rem;color:var(--muted-2);}
+.hg .v{font-family:'Bebas Neue',sans-serif;font-size:1.55rem;letter-spacing:.04em;color:var(--text);margin-top:8px;line-height:1;}
+.hg .v em{font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-style:normal;font-weight:500;font-size:.86rem;color:var(--muted);letter-spacing:0;}
+
+/* Dashboard card */
+.pcard{margin-top:38px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:28px;}
+.pcard .lbl{font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.22em;font-size:.6rem;color:var(--muted);}
+.pcard .big{display:flex;align-items:baseline;gap:14px;margin-top:14px;}
+.pcard .big .n{font-family:'Bebas Neue',sans-serif;font-size:3.4rem;line-height:.82;color:var(--text);letter-spacing:.02em;}
+.pcard .big .sm{font-size:.82rem;color:var(--muted);letter-spacing:.01em;}
+.track{height:4px;border-radius:4px;background:rgba(255,255,255,.07);margin-top:20px;overflow:hidden;}
+.track > i{display:block;height:100%;width:0%;background:var(--red);border-radius:4px;transition:width .5s var(--ease);}
+.pcard-stats{margin-top:24px;border-top:1px solid var(--line);}
+.stat{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0;border-bottom:1px solid var(--line);}
+.stat:last-child{border-bottom:0;padding-bottom:0;}
+.stat .k{font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.16em;font-size:.6rem;color:var(--muted);}
+.stat .v{font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-weight:600;font-size:1rem;color:var(--text);letter-spacing:.01em;}
+.stat.link{cursor:pointer;transition:opacity .18s var(--ease);}
+.stat.link:hover{opacity:.7;}
+
+/* ---------- SECTION ---------- */
+.section{padding:52px 0 0;}
+.sec-head{margin-bottom:24px;}
+.sec-head h2{margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(1.9rem,6vw,2.4rem);
+  letter-spacing:.03em;color:var(--text);line-height:1;}
+.sec-head p{margin:12px 0 0;color:var(--muted);font-size:.92rem;line-height:1.6;max-width:52ch;}
+
+/* Training is the primary feature — more room, more weight */
+#training{padding-top:82px;padding-bottom:14px;}
+#training .sec-head h2{font-size:clamp(2.3rem,8vw,3.1rem);}
+#conditioning{padding-top:74px;}
+
+.card{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:26px;}
+.card + .card{margin-top:14px;}
+
+/* Coach assessment */
+.assess p{margin:0;color:#d9d6cf;font-size:1.02rem;line-height:1.7;}
+.assess p + p{margin-top:14px;}
+.assess .lead{color:var(--text);}
+.assess .over{margin-bottom:14px;display:block;}
+.assess .sign{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:500;
+  text-transform:uppercase;letter-spacing:.2em;font-size:.62rem;color:var(--muted-2);}
+.assess .sign b{color:var(--text);font-weight:600;}
+
+/* Nutrition */
+.nut-lines{display:flex;flex-direction:column;}
+.nut-lines .nl{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);}
+.nut-lines .nl:first-child{padding-top:2px;}
+.nut-lines .nl:last-child{border-bottom:0;padding-bottom:2px;}
+.nut-lines .k{font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.16em;font-size:.62rem;color:var(--muted);}
+.nut-lines .v{font-size:.92rem;color:var(--text);font-weight:500;text-align:right;}
+.nut-lines .v b{color:var(--text);font-weight:700;}
+.rot{display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end;}
+.rot .r{font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.1em;font-size:.62rem;color:var(--text);}
+.rot .r.dim{color:var(--muted);}
+.rot .ar{color:var(--muted-2);}
+
+.macros{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;}
+.macro{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:22px 22px 10px;}
+.macro .mh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;}
+.macro .mh .t{font-family:'Bebas Neue',sans-serif;font-size:1.45rem;letter-spacing:.04em;color:var(--text);}
+.macro .mh .tag{font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.16em;font-size:.5rem;color:var(--muted-2);}
+.macro .mrow{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);}
+.macro .mrow:last-child{border-bottom:0;}
+.macro .mrow .m{font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.12em;font-size:.62rem;color:var(--muted);}
+.macro .mrow .g{font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-weight:600;font-size:1rem;color:var(--text);}
+
+/* Tabs */
+.tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:4px;}
+.tab{font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.14em;font-size:.68rem;color:var(--muted);
+  background:transparent;border:0;padding:10px 18px;border-radius:9px;cursor:pointer;transition:.2s var(--ease);}
+.tab .s{display:block;font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-weight:400;text-transform:none;letter-spacing:.01em;font-size:.58rem;color:var(--muted-2);margin-top:2px;}
+.tab.active{color:var(--text);background:var(--card-2);box-shadow:inset 0 0 0 1px var(--line-2);}
+.tab.active .s{color:var(--muted);}
+.mealpane{display:none;margin-top:14px;}
+.mealpane.active{display:block;}
+
+/* ---------- checkable items ---------- */
+.item{display:flex;align-items:flex-start;gap:15px;cursor:pointer;user-select:none;
+  padding:16px 4px;border-bottom:1px solid var(--line);transition:opacity .3s var(--ease);}
+.item:last-child{border-bottom:0;}
+.item input{position:absolute;opacity:0;width:0;height:0;pointer-events:none;}
+.cbox{flex:0 0 auto;width:21px;height:21px;border-radius:5px;border:1.5px solid rgba(255,255,255,.22);
+  position:relative;margin-top:2px;transition:.2s var(--ease);}
+.cbox::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--bg);
+  border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .18s var(--ease);}
+.item .main{flex:1;min-width:0;}
+.item .name{display:block;font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-weight:600;font-size:.98rem;color:var(--text);letter-spacing:.005em;line-height:1.35;}
+.item .sub{display:block;font-size:.85rem;color:var(--muted);margin-top:3px;line-height:1.45;}
+.item .setline{display:inline-flex;align-items:center;gap:9px;margin-top:5px;font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:400;
+  text-transform:uppercase;letter-spacing:.1em;font-size:.68rem;}
+.item .setline .s{color:var(--muted);}
+.item .setline .dot{color:var(--muted-2);}
+.item .setline .r{color:var(--text);font-weight:500;}
+.item .tag{flex:0 0 auto;font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.08em;
+  font-size:.7rem;color:var(--muted);align-self:center;text-align:right;padding-left:8px;white-space:nowrap;}
+.item.done{opacity:.4;}
+.item.done .cbox{background:var(--text);border-color:var(--text);}
+.item.done .cbox::after{transform:rotate(45deg) scale(1);}
+.item.done .name{text-decoration:line-through;text-decoration-color:rgba(245,242,237,.4);}
+
+/* meal item variant */
+.item.meal{padding:22px 4px;}
+.item.meal .mealname{display:block;font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:600;
+  text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;color:var(--muted);}
+.item.meal .foods{margin-top:10px;display:flex;flex-direction:column;gap:5px;}
+.item.meal .foods span{font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:.98rem;color:var(--text);line-height:1.4;}
+.item.meal.done .mealname{text-decoration:line-through;text-decoration-color:rgba(143,147,153,.5);}
+
+/* Coach notes list */
+.notes{margin-top:12px;}
+.notes .nt{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.92rem;color:#d9d6cf;}
+.notes .nt:last-child{border-bottom:0;}
+.notes .nt .mk{width:5px;height:5px;border-radius:50%;background:var(--muted-2);flex:0 0 auto;transform:translateY(-2px);}
+.notes .nt b{color:var(--text);font-weight:600;}
+
+/* meal note + supplement chip/link */
+.item.meal .mealnote{display:block;margin-top:10px;font-style:italic;font-size:.85rem;color:var(--muted);line-height:1.45;}
+.code-chip{display:inline-block;font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.2em;font-size:.58rem;color:var(--gold);border:1px solid rgba(212,175,55,.4);border-radius:7px;padding:7px 12px;}
+.supp-link{color:var(--text);text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:1px;transition:color .18s var(--ease);}
+.supp-link:hover{color:var(--muted);}
+
+/* ---------- accordion (premium workout cards) ---------- */
+.acc{border:1px solid var(--line);background:var(--card);border-radius:18px;overflow:hidden;}
+.acc + .acc{margin-top:16px;}
+.acc-head{position:relative;padding:26px 26px 28px;cursor:pointer;user-select:none;transition:background .18s var(--ease);}
+.acc-head:hover{background:rgba(255,255,255,.015);}
+.acc-day{font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.28em;font-size:.6rem;color:var(--muted);}
+.acc-name{margin:12px 0 0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2rem;letter-spacing:.03em;color:var(--text);line-height:.95;}
+.acc-sub{margin-top:8px;font-size:.85rem;color:var(--muted);letter-spacing:.01em;}
+.acc-status{margin-top:18px;font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.16em;font-size:.62rem;color:var(--muted-2);}
+.acc-status b{color:var(--text);font-weight:600;}
+.acc.complete .acc-status{color:var(--muted);}
+.acc-underline{position:absolute;left:0;bottom:0;height:2px;width:0%;background:var(--red);transition:width .5s var(--ease);}
+.acc-panel{max-height:0;overflow:hidden;transition:max-height .38s var(--ease);}
+.acc.open .acc-panel{max-height:2200px;}
+.acc-inner{padding:6px 26px 20px;}
+
+/* ---------- conditioning ---------- */
+.cond-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px;}
+.cond-head .ct{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.04em;color:var(--text);}
+.cond-head .cs{font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.14em;font-size:.6rem;color:var(--muted);margin-top:2px;}
+.cond-spec{display:flex;gap:20px;}
+.cond-spec .ci .k{font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.14em;font-size:.52rem;color:var(--muted-2);}
+.cond-spec .ci .v{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--text);letter-spacing:.02em;}
+.sprints{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:18px;}
+.sprint{aspect-ratio:1/1;border:1px solid var(--line);border-radius:12px;background:var(--card);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;position:relative;transition:.2s var(--ease);}
+.sprint input{position:absolute;opacity:0;width:0;height:0;}
+.sprint .no{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--muted);letter-spacing:.02em;transition:.2s var(--ease);}
+.sprint:hover{border-color:var(--line-2);}
+.sprint.done{background:var(--card-2);border-color:var(--line-2);}
+.sprint.done .no{color:var(--text);}
+
+/* extra credit */
+.extra-over{display:flex;align-items:center;gap:10px;}
+.extra-over .g{font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.2em;font-size:.62rem;color:var(--gold);}
+.extra-over .freq{font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.14em;font-size:.58rem;color:var(--muted);}
+
+/* controls */
+.controls{display:flex;justify-content:center;padding:44px 0 60px;}
+.reset{font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.2em;font-size:.66rem;color:var(--muted);
+  background:transparent;border:1px solid var(--line);border-radius:10px;padding:14px 26px;cursor:pointer;transition:.2s var(--ease);}
+.reset:hover{color:var(--text);border-color:var(--line-2);}
+
+.foot{border-top:1px solid var(--line);padding:26px 0 44px;text-align:center;color:var(--muted-2);
+  font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.2em;font-size:.6rem;}
+
+/* completion overlay */
+.complete{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:26px;
+  background:rgba(11,11,13,.94);}
+.complete.show{display:flex;animation:fade .28s var(--ease);}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.cc{max-width:420px;width:100%;border:1px solid var(--line);background:var(--card);border-radius:22px;padding:48px 34px 34px;text-align:center;}
+.cc .over{display:block;color:var(--muted);letter-spacing:.32em;margin-bottom:18px;}
+.cc h3{margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(2.6rem,11vw,3.4rem);letter-spacing:.03em;color:var(--text);line-height:.92;}
+.cc .accent{display:inline-block;width:30px;height:3px;background:var(--red);border-radius:2px;margin:18px 0;}
+.cc p{margin:0 0 26px;color:var(--muted);font-size:.95rem;line-height:1.6;}
+.cc p b{color:var(--text);font-weight:600;}
+.cc-actions{display:flex;flex-direction:column;gap:10px;}
+.cc .btn{font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.16em;font-size:.66rem;padding:15px;border-radius:11px;cursor:pointer;transition:.2s var(--ease);}
+.cc .btn.primary{background:var(--text);border:1px solid var(--text);color:var(--bg);}
+.cc .btn.primary:hover{opacity:.9;}
+.cc .btn.ghost{background:transparent;border:1px solid var(--line-2);color:var(--muted);}
+.cc .btn.ghost:hover{color:var(--text);}
+
+/* confirm */
+.confirm{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;padding:26px;
+  background:rgba(11,11,13,.9);}
+.confirm.show{display:flex;}
+.confirm .cc2{max-width:380px;width:100%;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:28px 26px;text-align:center;}
+.confirm h4{margin:0 0 8px;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.7rem;letter-spacing:.04em;color:var(--text);}
+.confirm p{margin:0 0 22px;color:var(--muted);font-size:.88rem;}
+.confirm .ca{display:flex;gap:10px;}
+.confirm .ca button{flex:1;font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.14em;font-size:.64rem;padding:14px;border-radius:11px;cursor:pointer;transition:.2s var(--ease);}
+.confirm .yes{background:var(--red);border:1px solid var(--red);color:#fff;}
+.confirm .yes:hover{opacity:.9;}
+.confirm .no{background:transparent;border:1px solid var(--line-2);color:var(--muted);}
+.confirm .no:hover{color:var(--text);}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(160%);z-index:88;
+  background:var(--card-2);border:1px solid var(--line-2);color:var(--text);padding:13px 20px;border-radius:12px;
+  font-family:'Oswald','Helvetica Neue',Arial,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.12em;font-size:.66rem;
+  transition:transform .35s var(--ease);max-width:86vw;text-align:center;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+@media (max-width:560px){
+  .macros{grid-template-columns:1fr;}
+  .hero-grid{gap:28px;}
+  #training{padding-top:66px;}
+  #conditioning{padding-top:58px;}
+}
+@media (max-width:380px){
+  .sprints{grid-template-columns:repeat(4,1fr);}
+  .wrap{padding:0 18px;}
+  .cond-spec{gap:14px;}
+  .hero-grid{gap:22px;}
+}
+</style>
+</head>
+<body>
+
+<div class="topline"><i id="topBar"></i></div>
+
+<div class="sticky" id="sticky">
+  <div class="sticky-in">
+    <span class="wm">THE BULL PEN</span>
+    <span class="sp"></span>
+    <span class="pc"><b id="stickyDone">0</b> / <span id="stickyTotal">0</span></span>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-eyebrow">Everybody Fitness &middot; Private Coaching</div>
+    <h1>The Bull Pen</h1>
+    <div class="hero-sub">8 Week Execution Plan</div>
+    <div class="hero-note">You got this babe! I&rsquo;m proud of you!</div>
+    <span class="hero-accent"></span>
+
+    <div class="hero-grid">
+      <div class="hg"><div class="k">Athlete</div><div class="v">Megan</div></div>
+      <div class="hg"><div class="k">Coach</div><div class="v">EB</div></div>
+      <div class="hg"><div class="k">Current Phase</div><div class="v">Week 1 <em>of 8</em></div></div>
+    </div>
+
+    <div class="pcard">
+      <div class="lbl">Weekly Progress</div>
+      <div class="big"><span class="n" id="pctBig">0%</span><span class="sm"><span id="doneCount">0</span> of <span id="totalCount">0</span> logged</span></div>
+      <div class="track"><i id="mainBar"></i></div>
+      <div class="pcard-stats">
+        <div class="stat link" id="cwRow"><span class="k">Current Workout</span><span class="v" id="currentWorkout">&mdash;</span></div>
+        <div class="stat"><span class="k">Cardio</span><span class="v">25&ndash;30 Min &middot; 4&times;</span></div>
+        <div class="stat"><span class="k">Daily Steps</span><span class="v">8,000&ndash;10,000</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- MACROS -->
+  <section class="section" id="macros">
+    <div class="sec-head"><h2>Macros</h2>
+      <p>Daily targets. Hit your protein first, then build carbs and fats around your day.</p></div>
+    <div class="card">
+      <div class="nut-lines">
+        <div class="nl"><span class="k">Protein</span><span class="v"><b>~150g</b></span></div>
+        <div class="nl"><span class="k">Carbohydrates</span><span class="v"><b>~140g</b></span></div>
+        <div class="nl"><span class="k">Fats</span><span class="v"><b>&le; 40g</b></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPLEMENTS -->
+  <section class="section" id="supplements">
+    <div class="sec-head"><h2>Supplements</h2>
+      <p>Recommended brands. Use your code at checkout.</p></div>
+    <div class="card">
+      <div style="margin-bottom:20px"><span class="code-chip">Code &middot; TheBull</span></div>
+      <div class="nut-lines">
+        <div class="nl"><span class="k">Evogen Nutrition</span><span class="v"><a class="supp-link" href="https://www.evogennutrition.com" target="_blank" rel="noopener">evogennutrition.com</a></span></div>
+        <div class="nl"><span class="k">Vandhl Labs</span><span class="v"><a class="supp-link" href="https://www.vandl-labs.com" target="_blank" rel="noopener">vandl-labs.com</a></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEAL PLAN -->
+  <section class="section" id="meals">
+    <div class="sec-head"><h2>Meal Plan</h2>
+      <p>Check off each meal as you eat it. Where options are listed, pick one per line.</p></div>
+    <div class="card" id="mealsHost"></div>
+  </section>
+
+  <!-- TRAINING -->
+  <section class="section" id="training">
+    <div class="sec-head"><h2>Training Split</h2>
+      <p>Four sessions each week. Open a day, then check off every set as you complete it.</p></div>
+    <div id="trainingWrap"></div>
+  </section>
+
+  <!-- CARDIO -->
+  <section class="section" id="conditioning">
+    <div class="sec-head"><h2>Cardio</h2>
+      <p>Steady-state, four times a week. Tap each session as you finish it.</p></div>
+    <div class="card">
+      <div class="cond-head">
+        <div>
+          <div class="ct">Incline Walk or StairMaster</div>
+          <div class="cs">Steady State &middot; Low Impact</div>
+        </div>
+        <div class="cond-spec">
+          <div class="ci"><div class="k">Duration</div><div class="v">25&ndash;30m</div></div>
+          <div class="ci"><div class="k">Weekly</div><div class="v">4&times;</div></div>
+        </div>
+      </div>
+      <div class="sprints" id="cardioHost"></div>
+    </div>
+  </section>
+
+  <!-- DAILY GOALS -->
+  <section class="section" id="extra">
+    <div class="sec-head"><h2>Daily Goals</h2>
+      <p>Small habits, repeated. This is what moves the needle between sessions.</p></div>
+    <div class="card">
+      <span class="over">Water Progression</span>
+      <div class="nut-lines" style="margin-top:8px">
+        <div class="nl"><span class="k">Week 1</span><span class="v"><b>60 oz</b> / day</span></div>
+        <div class="nl"><span class="k">Week 2</span><span class="v"><b>80 oz</b> / day</span></div>
+        <div class="nl"><span class="k">Week 3+</span><span class="v"><b>100 oz</b> / day</span></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="notes">
+        <div class="nt"><span class="mk"></span><span><b>8,000&ndash;10,000</b> steps daily.</span></div>
+        <div class="nt"><span class="mk"></span><span>Stay consistent with your check-ins.</span></div>
+        <div class="nt"><span class="mk"></span><span>Keep meals simple. Consistency beats perfection.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls"><button class="reset" id="resetBtn">Reset Week</button></div>
+</main>
+
+<footer class="foot">Everybody Fitness &middot; 8 Week Program &middot; Athlete Megan</footer>
+
+<!-- completion -->
+<div class="complete" id="complete">
+  <div class="cc">
+    <span class="over">Week Logged</span>
+    <h3>Week Complete</h3>
+    <span class="accent"></span>
+    <p><b>Execution logged.</b><br>Recovery starts now.</p>
+    <div class="cc-actions">
+      <button class="btn primary" id="completeReset">Start New Week</button>
+      <button class="btn ghost" id="completeClose">Keep Reviewing</button>
+    </div>
+  </div>
+</div>
+
+<!-- confirm -->
+<div class="confirm" id="confirm">
+  <div class="cc2">
+    <h4>Reset the week?</h4>
+    <p>This clears every check &mdash; meals, training and cardio. It can&rsquo;t be undone.</p>
+    <div class="ca">
+      <button class="no" id="confirmNo">Cancel</button>
+      <button class="yes" id="confirmYes">Reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var STORE_KEY = "everybodyfitness_megan_v1";
+
+  /* ---------- DATA ---------- */
+  var meals = [
+    {name:"Meal 1 — Breakfast", items:["1 Scoop Whey Protein","40g Overnight Oats or Cream of Rice","1 Serving Fruit (Berries or Banana)"]},
+    {name:"Meal 2", items:["5 oz Chicken or 96/4 Lean Ground Turkey","100g Cooked Jasmine Rice or 150g Baked Potato","Green Beans or Broccoli"]},
+    {name:"Meal 3 — Travel Friendly", items:["1 PrepT Meal or 1 Protein Shake + 1 Banana"], note:"Keep it simple. If you’re traveling or short on time, don’t skip meals."},
+    {name:"Meal 4", items:["5 oz Chicken or 96/4 Lean Ground Turkey","Large Salad","1/2 Avocado","Light Caesar Dressing"]},
+    {name:"Meal 5", items:["5 oz Chicken or 96/4 Lean Ground Turkey","100g Cooked Jasmine Rice or 150g Baked Potato","Green Beans or Broccoli"]},
+    {name:"Treat", items:["Chocolate-Covered Strawberries"], note:"3 nights per week only."}
+  ];
+
+  var training = [
+    { id:"day1", day:"Day 1", name:"Glutes / Hamstrings", sub:"Posterior Chain", ex:[
+      ["Hip Thrust","4 sets","8–10 reps"],
+      ["Romanian Deadlift (DB)","4 sets","10 reps"],
+      ["Seated Hamstring Curl","3 sets","12 reps"],
+      ["Cable Kickbacks","3 sets","15–20 reps"],
+      ["Hip Abduction","3 sets","20 reps"]
+    ]},
+    { id:"day2", day:"Day 2", name:"Upper Body", sub:"Back · Shoulders · Delts", ex:[
+      ["Lat Pulldown","4 sets","10 reps"],
+      ["Chest Supported Row","3 sets","10 reps"],
+      ["Shoulder Press","3 sets","10 reps"],
+      ["Dumbbell Lateral Raise","3 sets","15 reps"],
+      ["Rear Delt Fly","3 sets","15 reps"]
+    ]},
+    { id:"day3", day:"Day 3", name:"Lower Body", sub:"Quads · Glutes", ex:[
+      ["Hack Squat","4 sets","10 reps"],
+      ["Leg Press","4 sets","12 reps"],
+      ["Bulgarian Split Squat","3 sets","10 / leg"],
+      ["Leg Extension","3 sets","15 reps"],
+      ["Hip Abduction","3 sets","20 reps"]
+    ]},
+    { id:"day4", day:"Day 4", name:"Upper / Glutes", sub:"Glutes · Back · Delts", ex:[
+      ["Hip Thrust","4 sets","8 reps"],
+      ["Cable Pull Through","3 sets","12 reps"],
+      ["Seated Hamstring Curl","3 sets","12 reps"],
+      ["Lat Pulldown","3 sets","10 reps"],
+      ["Cable Lateral Raise","3 sets","15 reps"],
+      ["Face Pull","3 sets","15 reps"]
+    ]}
+  ];
+
+  /* ---------- STATE ---------- */
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e){ state = {}; }
+  function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+  function isDone(id){ return !!state[id]; }
+  function setDone(id,v){ if(v){state[id]=1;} else {delete state[id];} save(); }
+
+  var allIds = [];
+
+  function bindCheck(label, id){
+    var input = label.querySelector("input");
+    input.checked = isDone(id);
+    if(input.checked) label.classList.add("done");
+    input.addEventListener("change", function(){
+      label.classList.toggle("done", input.checked);
+      setDone(id, input.checked);
+      updateAll();
+    });
+    allIds.push(id);
+  }
+
+  /* ---------- MEALS ---------- */
+  var mealsHost = document.getElementById("mealsHost");
+  meals.forEach(function(m, i){
+    var id = "meal_"+i;
+    var lab = document.createElement("label");
+    lab.className = "item meal";
+    lab.setAttribute("data-id", id);
+    var foods = m.items.map(function(f){ return '<span>'+f+'</span>'; }).join('');
+    var note = m.note ? '<span class="mealnote">'+m.note+'</span>' : '';
+    lab.innerHTML =
+      '<span class="cbox"></span>'+
+      '<input type="checkbox">'+
+      '<span class="main"><span class="mealname">'+m.name+'</span><span class="foods">'+foods+'</span>'+note+'</span>';
+    mealsHost.appendChild(lab);
+    bindCheck(lab, id);
+  });
+
+  /* ---------- TRAINING ---------- */
+  var trainWrap = document.getElementById("trainingWrap");
+  training.forEach(function(d){
+    var acc = document.createElement("section");
+    acc.className = "acc";
+    acc.setAttribute("data-acc", d.id);
+    var head = document.createElement("div");
+    head.className = "acc-head";
+    head.innerHTML =
+      '<div class="acc-day">'+d.day+'</div>'+
+      '<div class="acc-name">'+d.name+'</div>'+
+      '<div class="acc-sub">'+d.sub+'</div>'+
+      '<div class="acc-status"><b class="cdone">0</b> / '+d.ex.length+' Completed</div>'+
+      '<div class="acc-underline"></div>';
+    var panel = document.createElement("div");
+    panel.className = "acc-panel";
+    var inner = document.createElement("div");
+    inner.className = "acc-inner";
+
+    d.ex.forEach(function(e, i){
+      var id = "tr_"+d.id+"_"+i;
+      var lab = document.createElement("label");
+      lab.className = "item";
+      lab.setAttribute("data-id", id);
+      lab.innerHTML =
+        '<span class="cbox"></span>'+
+        '<input type="checkbox">'+
+        '<span class="main"><span class="name">'+e[0]+'</span>'+
+        '<span class="setline"><span class="s">'+e[1]+'</span><span class="dot">·</span><span class="r">'+e[2]+'</span></span></span>';
+      inner.appendChild(lab);
+      bindCheck(lab, id);
+    });
+
+    panel.appendChild(inner);
+    acc.appendChild(head);
+    acc.appendChild(panel);
+    trainWrap.appendChild(acc);
+
+    head.addEventListener("click", function(ev){
+      if(ev.target.closest(".item")) return;
+      acc.classList.toggle("open");
+    });
+  });
+
+  /* ---------- CARDIO ---------- */
+  var cardioHost = document.getElementById("cardioHost");
+  for(var s=1;s<=4;s++){
+    (function(n){
+      var id = "cardio_"+n;
+      var lab = document.createElement("label");
+      lab.className = "sprint";
+      lab.setAttribute("data-id", id);
+      lab.innerHTML = '<input type="checkbox"><span class="no">'+n+'</span>';
+      cardioHost.appendChild(lab);
+      bindCheck(lab, id);
+    })(s);
+  }
+
+  /* ---------- UPDATES ---------- */
+  var mainBar = document.getElementById("mainBar");
+  var topBar = document.getElementById("topBar");
+  var doneCountEl = document.getElementById("doneCount");
+  var totalCountEl = document.getElementById("totalCount");
+  var pctBig = document.getElementById("pctBig");
+  var stickyDone = document.getElementById("stickyDone");
+  var stickyTotal = document.getElementById("stickyTotal");
+  var completeEl = document.getElementById("complete");
+  var completionShown = false;
+
+  function updateAccordions(){
+    training.forEach(function(d){
+      var acc = document.querySelector('[data-acc="'+d.id+'"]');
+      var total = d.ex.length, done = 0;
+      d.ex.forEach(function(e,i){ if(isDone("tr_"+d.id+"_"+i)) done++; });
+      acc.querySelector(".cdone").textContent = done;
+      acc.querySelector(".acc-underline").style.width = (done/total*100)+"%";
+      acc.classList.toggle("complete", done===total);
+    });
+  }
+
+  function updateAll(){
+    var total = allIds.length, done = 0;
+    for(var i=0;i<allIds.length;i++){ if(isDone(allIds[i])) done++; }
+    var pct = total ? Math.round(done/total*100) : 0;
+    mainBar.style.width = pct+"%";
+    topBar.style.width = pct+"%";
+    doneCountEl.textContent = done;
+    totalCountEl.textContent = total;
+    pctBig.textContent = pct+"%";
+    stickyDone.textContent = done;
+    stickyTotal.textContent = total;
+    updateAccordions();
+    refreshFocus();
+    if(done===total && total>0){ if(!completionShown){ showComplete(); completionShown = true; } }
+    else { completionShown = false; }
+  }
+
+  /* ---------- DASHBOARD — next incomplete workout ---------- */
+  var cwEl = document.getElementById("currentWorkout");
+  var cwRow = document.getElementById("cwRow");
+  var focusTargetId = null;
+  function refreshFocus(){
+    var next = null;
+    for(var i=0;i<training.length;i++){
+      var d = training[i], done = 0;
+      for(var j=0;j<d.ex.length;j++){ if(isDone("tr_"+d.id+"_"+j)) done++; }
+      if(done < d.ex.length){ next = d; break; }
+    }
+    if(next){ cwEl.textContent = next.name; focusTargetId = next.id; }
+    else { cwEl.textContent = "All Complete"; focusTargetId = null; }
+  }
+  cwRow.addEventListener("click", function(){
+    if(!focusTargetId) return;
+    var acc = document.querySelector('[data-acc="'+focusTargetId+'"]');
+    if(!acc.classList.contains("open")) acc.classList.add("open");
+    acc.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  /* ---------- COMPLETION ---------- */
+  function showComplete(){ completeEl.classList.add("show"); }
+  document.getElementById("completeClose").addEventListener("click", function(){ completeEl.classList.remove("show"); });
+  document.getElementById("completeReset").addEventListener("click", function(){ completeEl.classList.remove("show"); doReset(); });
+
+  /* ---------- RESET ---------- */
+  var confirmEl = document.getElementById("confirm");
+  document.getElementById("resetBtn").addEventListener("click", function(){ confirmEl.classList.add("show"); });
+  document.getElementById("confirmNo").addEventListener("click", function(){ confirmEl.classList.remove("show"); });
+  document.getElementById("confirmYes").addEventListener("click", function(){ confirmEl.classList.remove("show"); doReset(); });
+  function doReset(){
+    state = {}; save();
+    document.querySelectorAll('.item, .sprint').forEach(function(el){
+      el.classList.remove("done");
+      var inp = el.querySelector("input"); if(inp) inp.checked = false;
+    });
+    completionShown = false;
+    updateAll();
+    toast("Week reset");
+  }
+
+  /* ---------- TOAST ---------- */
+  var toastEl = document.getElementById("toast");
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2000);
+  }
+
+  /* ---------- STICKY ---------- */
+  var sticky = document.getElementById("sticky");
+  window.addEventListener("scroll", function(){
+    if(window.scrollY > 360){ sticky.classList.add("show"); } else { sticky.classList.remove("show"); }
+  }, {passive:true});
+
+  updateAll();
+})();
+</script>
+</body>
+</html>
